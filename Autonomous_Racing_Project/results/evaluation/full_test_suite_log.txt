@@ -1,0 +1,110 @@
+=====================================================
+  Running Autonomous_Racing_Project Eval 1 Test Suite
+=====================================================
+--- MODULE 1: Vehicle Models Validation (Formula Student Driverless) ---
+  Step-Steer peak yaw rate [rad/s] -> Kin: 0.796 | Dyn-Lin: 0.695 | Dyn-Pacejka: 0.691
+  Steady-State Circle (5 deg @ 15 m/s) -> R_kin: 18.08 m | R_pac: 18.57 m | ay_pac: 4.18 m/s^2
+  Slalom peak lateral excursion [m] -> Kin: 34.85 | Dyn-Pacejka: 26.05
+--- MODULE 1: Vehicle Models Validation (GT Race Car) ---
+  Step-Steer peak yaw rate [rad/s] -> Kin: 0.457 | Dyn-Lin: 0.425 | Dyn-Pacejka: 0.423
+  Steady-State Circle (5 deg @ 15 m/s) -> R_kin: 31.46 m | R_pac: 32.18 m | ay_pac: 3.91 m/s^2
+  Slalom peak lateral excursion [m] -> Kin: 20.48 | Dyn-Pacejka: 17.54
+[PASS] test_vehicle_models
+--- MODULE 2: Track Processing (FSD Technical Circuit) ---
+  Source: builtin_fsd | N = 300 nodes | Length = 739.68 m | ds = 2.466 m
+  Min Half-Width: 3.00 m (Req >= 1.05 m) | Max |kappa|: 0.0680 1/m (R_min = 14.70 m)
+  Width Valid: 1 | No Pinch: 1 (L=0.756, R=0.808) | Seam ds err: 1.22e-08 m
+--- MODULE 2: Track Processing (Kidney-Bean Chicane) ---
+  Source: builtin_kidney | N = 300 nodes | Length = 357.30 m | ds = 1.191 m
+  Min Half-Width: 3.25 m (Req >= 1.05 m) | Max |kappa|: 0.1741 1/m (R_min = 5.74 m)
+  Width Valid: 1 | No Pinch: 1 (L=0.841, R=0.434) | Seam ds err: 2.33e-12 m
+--- MODULE 2: Track Processing (High-Speed Sweeping GP) ---
+  Source: builtin_gp | N = 300 nodes | Length = 1630.67 m | ds = 5.436 m
+  Min Half-Width: 5.50 m (Req >= 1.05 m) | Max |kappa|: 0.0285 1/m (R_min = 35.11 m)
+  Width Valid: 1 | No Pinch: 1 (L=0.849, R=0.843) | Seam ds err: 8.88e-09 m
+--- MODULE 2: Track Processing (sample_fsd_circuit) ---
+  Source: csv | N = 300 nodes | Length = 605.97 m | ds = 2.020 m
+  Min Half-Width: 3.27 m (Req >= 1.05 m) | Max |kappa|: 0.0901 1/m (R_min = 11.10 m)
+  Width Valid: 1 | No Pinch: 1 (L=0.694, R=0.793) | Seam ds err: 1.54e-08 m
+--- MODULE 2: Track Processing (Driving Scenario Circuit) ---
+  Source: driving_scenario | N = 300 nodes | Length = 409.65 m | ds = 1.366 m
+  Min Half-Width: 3.75 m (Req >= 1.05 m) | Max |kappa|: 0.0453 1/m (R_min = 22.09 m)
+  Width Valid: 1 | No Pinch: 1 (L=0.819, R=0.982) | Seam ds err: 2.38e-11 m
+[PASS] test_track_pipeline
+--- MODULE 2: Track Processing (FSD Technical Circuit) ---
+  Source: builtin_fsd | N = 300 nodes | Length = 739.68 m | ds = 2.466 m
+  Min Half-Width: 3.00 m (Req >= 1.05 m) | Max |kappa|: 0.0680 1/m (R_min = 14.70 m)
+  Width Valid: 1 | No Pinch: 1 (L=0.756, R=0.808) | Seam ds err: 1.22e-08 m
+[PASS] test_velocity_profile
+--- MODULE 2: Track Processing (FSD Technical Circuit) ---
+  Source: builtin_fsd | N = 300 nodes | Length = 739.68 m | ds = 2.466 m
+  Min Half-Width: 3.00 m (Req >= 1.05 m) | Max |kappa|: 0.0680 1/m (R_min = 14.70 m)
+  Width Valid: 1 | No Pinch: 1 (L=0.756, R=0.808) | Seam ds err: 1.22e-08 m
+[PASS] test_min_curvature_qp
+--- MODULE 2: Track Processing (FSD Technical Circuit) ---
+  Source: builtin_fsd | N = 300 nodes | Length = 739.68 m | ds = 2.466 m
+  Min Half-Width: 3.00 m (Req >= 1.05 m) | Max |kappa|: 0.0680 1/m (R_min = 14.70 m)
+  Width Valid: 1 | No Pinch: 1 (L=0.756, R=0.808) | Seam ds err: 1.22e-08 m
+[PASS] test_min_time_opt
+=========================================================================
+  MathWorks Challenge Project 208 — Evaluation 1 End-to-End Pipeline
+  Obstacle-Aware Racing Line Generation with High-Fidelity Tracking
+=========================================================================
+
+=== MATLAB Environment & Toolbox Check ===
+MATLAB Version            : 26.2.0.3476561 (R2026b) Update 3
+  [OK]       Optimization Toolbox         -> Primary solver/blockset enabled
+  [OK]       Automated Driving Toolbox    -> Primary solver/blockset enabled
+  [OK]       Curve Fitting Toolbox        -> Primary solver/blockset enabled
+  [OK]       Robotics System Toolbox      -> Primary solver/blockset enabled
+  [OK]       Simulink (Eval 2)            -> Primary solver/blockset enabled
+  [OK]       Vehicle Dynamics Blockset    -> Primary solver/blockset enabled
+==========================================
+Active Vehicle Preset: Formula Student Driverless (m=260.0 kg, L=1.58 m, mu=1.35)
+
+--- MODULE 1: Vehicle Models Validation (Formula Student Driverless) ---
+  Step-Steer peak yaw rate [rad/s] -> Kin: 0.796 | Dyn-Lin: 0.695 | Dyn-Pacejka: 0.691
+  Steady-State Circle (5 deg @ 15 m/s) -> R_kin: 18.08 m | R_pac: 18.57 m | ay_pac: 4.18 m/s^2
+  Slalom peak lateral excursion [m] -> Kin: 34.85 | Dyn-Pacejka: 26.05
+  Saved figure: C:\Users\aakas\OneDrive\Desktop\Path_Planning\Autonomous_Racing_Project\results\figures\vehicle_validation.png
+
+--- MODULE 2: Track Processing (FSD Technical Circuit) ---
+  Source: builtin_fsd | N = 300 nodes | Length = 739.68 m | ds = 2.466 m
+  Min Half-Width: 3.00 m (Req >= 1.05 m) | Max |kappa|: 0.0680 1/m (R_min = 14.70 m)
+  Width Valid: 1 | No Pinch: 1 (L=0.756, R=0.808) | Seam ds err: 1.22e-08 m
+  Saved figure: C:\Users\aakas\OneDrive\Desktop\Path_Planning\Autonomous_Racing_Project\results\figures\track_validation.png
+
+--- MODULES 4 & 5: Racing Line Optimization & Comparison (FSD Technical Circuit) ---
+
+  Trajectory       | LapTime[s] | Length[m] | Int(k^2)ds |    v_mean |     v_max | MinClr[m]
+  --------------------------------------------------------------------------------------
+  Centerline       |    28.601 |    739.68 |     0.3959 |     27.52 |     36.00 |     2.999
+  MinCurvatureQP   |    27.544 |    755.01 |     0.3595 |     29.09 |     36.00 |     1.050
+  MinTimeNLP       |    26.875 |    717.71 |     0.3832 |     28.31 |     36.00 |     1.050
+
+  Lap-Time Gain vs Centerline -> Min-Curvature QP: 1.057 s (3.69%) | Min-Time NLP: 1.726 s (6.03%)
+
+--- MODULE 6: Synchronized Dynamic Bicycle Simulation & 2D Visualization ---
+  Dynamic Bicycle (pacejka) on MinTimeNLP:
+    Lap Completed: 1 | Actual Time: 30.920 s (Planned: 26.875 s)
+    RMS CTE: 0.186 m | Max CTE: 0.580 m | RMS Heading Err: 1.73 deg | Min Wall Margin: 0.052 m
+  Saved animation snapshot: C:\Users\aakas\OneDrive\Desktop\Path_Planning\Autonomous_Racing_Project\results\figures\eval1_2d_animation_snapshot.png
+
+--- MODULE 7: Automated Evaluation 1 Validation Checks ---
+  [PASS] Track geometry valid & non-pinching (min half-width 3.00 m)
+  [PASS] Periodic spline seam continuous (pos gap 1.22e-08 m)
+  [PASS] Min-Curvature QP reduced curvature energy (0.3959 -> 0.3595)
+  [PASS] Min-Curvature QP respects car+margin boundary (min dist 1.050 m)
+  [PASS] Min-Time NLP faster than Centerline (26.875 s vs 28.601 s)
+  [PASS] Min-Time NLP respects car+margin boundary (min dist 1.050 m)
+  [PASS] Velocity profile satisfies friction circle (max usage 1.011)
+  [PASS] Synchronized dynamic bicycle completed lap inside boundaries (RMS CTE 0.186 m, Max CTE 0.580 m, Min Margin 0.052 m)
+  Overall Validation Status: PASS (8/8 passed)
+  Saved MAT data : C:\Users\aakas\OneDrive\Desktop\Path_Planning\Autonomous_Racing_Project\results\data\eval1_results.mat
+  Saved CSV table: C:\Users\aakas\OneDrive\Desktop\Path_Planning\Autonomous_Racing_Project\results\evaluation\eval1_comparison_table.csv
+
+=== Evaluation 1 End-to-End Pipeline Finished ===
+[PASS] test_eval1_pipeline
+-----------------------------------------------------
+  Summary: 6 / 6 test suites passed (Total: 232.40 s)
+=====================================================

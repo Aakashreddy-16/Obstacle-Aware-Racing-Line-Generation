@@ -1,0 +1,84 @@
+=== STEP 4: INDEPENDENT MODULE VERIFICATION ===
+Timestamp: 16-Dec-2026 17:25:59
+
+[CHECK] Toolbox Detection
+=== MATLAB Environment & Toolbox Check ===
+MATLAB Version            : 26.2.0.3476561 (R2026b) Update 3
+  [OK]       Optimization Toolbox         -> Primary solver/blockset enabled
+  [OK]       Automated Driving Toolbox    -> Primary solver/blockset enabled
+  [OK]       Curve Fitting Toolbox        -> Primary solver/blockset enabled
+  [OK]       Robotics System Toolbox      -> Primary solver/blockset enabled
+  [OK]       Simulink (Eval 2)            -> Primary solver/blockset enabled
+  [OK]       Vehicle Dynamics Blockset    -> Primary solver/blockset enabled
+==========================================
+has_optim=1, has_driving=1, has_curvefit=1, has_robotics=1, has_simulink=1, has_vdb=1
+
+[MODULE 1] Vehicle Models (FSD + GT)
+--- MODULE 1: Vehicle Models Validation (Formula Student Driverless) ---
+  Step-Steer peak yaw rate [rad/s] -> Kin: 0.796 | Dyn-Lin: 0.695 | Dyn-Pacejka: 0.691
+  Steady-State Circle (5 deg @ 15 m/s) -> R_kin: 18.08 m | R_pac: 18.57 m | ay_pac: 4.18 m/s^2
+  Slalom peak lateral excursion [m] -> Kin: 34.85 | Dyn-Pacejka: 26.05
+  Saved figure: C:\Users\aakas\OneDrive\Desktop\Path_Planning\Autonomous_Racing_Project\results\figures\vehicle_validation.png
+FSD all_finite=1 | step peak |ay|=11.611 m/s^2 | circ R_pac=18.57 m, ay_ss=4.179 m/s^2 | slalom peak |r|=0.764 rad/s
+--- MODULE 1: Vehicle Models Validation (GT Race Car) ---
+  Step-Steer peak yaw rate [rad/s] -> Kin: 0.457 | Dyn-Lin: 0.425 | Dyn-Pacejka: 0.423
+  Steady-State Circle (5 deg @ 15 m/s) -> R_kin: 31.46 m | R_pac: 32.18 m | ay_pac: 3.91 m/s^2
+  Slalom peak lateral excursion [m] -> Kin: 20.48 | Dyn-Pacejka: 17.54
+GT all_finite=1 | step peak |ay|=7.374 m/s^2 | circ R_pac=32.18 m, ay_ss=3.912 m/s^2
+
+[MODULE 2] Track Processing
+--- MODULE 2: Track Processing (FSD Technical Circuit) ---
+  Source: builtin_fsd | N = 300 nodes | Length = 739.68 m | ds = 2.466 m
+  Min Half-Width: 3.00 m (Req >= 1.05 m) | Max |kappa|: 0.0680 1/m (R_min = 14.70 m)
+  Width Valid: 1 | No Pinch: 1 (L=0.756, R=0.808) | Seam ds err: 1.22e-08 m
+  Saved figure: C:\Users\aakas\OneDrive\Desktop\Path_Planning\Autonomous_Racing_Project\results\figures\track_validation.png
+  PASS source="builtin_fsd": N=300, L=739.68 m, width_valid=1, no_pinch=1, seam_gap=1.222e-08, seam_kappa_err=1.799e-03
+--- MODULE 2: Track Processing (Kidney-Bean Chicane) ---
+  Source: builtin_kidney | N = 300 nodes | Length = 357.30 m | ds = 1.191 m
+  Min Half-Width: 3.25 m (Req >= 1.05 m) | Max |kappa|: 0.1741 1/m (R_min = 5.74 m)
+  Width Valid: 1 | No Pinch: 1 (L=0.841, R=0.434) | Seam ds err: 2.33e-12 m
+  PASS source="builtin_kidney": N=300, L=357.30 m, width_valid=1, no_pinch=1, seam_gap=2.330e-12, seam_kappa_err=8.538e-04
+--- MODULE 2: Track Processing (High-Speed Sweeping GP) ---
+  Source: builtin_gp | N = 300 nodes | Length = 1630.67 m | ds = 5.436 m
+  Min Half-Width: 5.50 m (Req >= 1.05 m) | Max |kappa|: 0.0285 1/m (R_min = 35.11 m)
+  Width Valid: 1 | No Pinch: 1 (L=0.849, R=0.843) | Seam ds err: 8.88e-09 m
+  PASS source="builtin_gp": N=300, L=1630.67 m, width_valid=1, no_pinch=1, seam_gap=8.884e-09, seam_kappa_err=5.782e-04
+--- MODULE 2: Track Processing (sample_fsd_circuit) ---
+  Source: csv | N = 300 nodes | Length = 605.97 m | ds = 2.020 m
+  Min Half-Width: 3.27 m (Req >= 1.05 m) | Max |kappa|: 0.0901 1/m (R_min = 11.10 m)
+  Width Valid: 1 | No Pinch: 1 (L=0.694, R=0.793) | Seam ds err: 1.54e-08 m
+  PASS source="c:\Users\aakas\OneDrive\Desktop\Path_Planning\Autonomous_Racing_Project\track\data\sample_fsd_circuit.csv": N=300, L=605.97 m, width_valid=1, no_pinch=1, seam_gap=1.536e-08, seam_kappa_err=1.630e-03
+--- MODULE 2: Track Processing (Driving Scenario Circuit) ---
+  Source: driving_scenario | N = 300 nodes | Length = 409.65 m | ds = 1.366 m
+  Min Half-Width: 3.75 m (Req >= 1.05 m) | Max |kappa|: 0.0453 1/m (R_min = 22.09 m)
+  Width Valid: 1 | No Pinch: 1 (L=0.819, R=0.982) | Seam ds err: 2.38e-11 m
+  PASS source="driving_scenario_demo": N=300, L=409.65 m, width_valid=1, no_pinch=1, seam_gap=2.376e-11, seam_kappa_err=8.290e-03
+
+[MODULE 3] Velocity Profiling
+--- MODULE 3: Velocity Profile (FSD Technical Circuit Centerline) ---
+  Lap Time: 28.601 s | v_min: 14.40 m/s | v_max: 36.00 m/s | v_mean: 27.52 m/s
+  Max |ay|: 19.05 m/s^2 | Max Friction-Circle Usage: 1.010
+  Saved figure: C:\Users\aakas\OneDrive\Desktop\Path_Planning\Autonomous_Racing_Project\results\figures\velocity_profile_centerline.png
+  all_finite=1 | min_vx=14.40 | seam |vx(1)-vx(end)|=7.7718e-01 m/s | max(vx-v_ceil)=0.0000e+00 | max(fc_usage)=1.0105
+
+[MODULE 4] Min-Curvature QP
+  quadprog: solver=quadprog (Optimization Toolbox), exitflag=1, iters=8, time=2.177s, lap=27.544s, int_k2=0.3595, min_clr=1.0501 m, max_fc=1.0042
+  fallback: solver=Base MATLAB Projected Gradient QP, exitflag=1, iters=8, time=0.107s, lap=27.559s, int_k2=0.3596, min_clr=1.0500 m, max_fc=1.0031
+
+[MODULE 5] Direct Min-Time Optimization
+  fmincon: solver=fmincon SQP (Periodic Spline Basis), iters=59, exitflag=1, lap=26.8748s, time=10.025s, int_k2=0.3832, min_clr=1.0500 m, max_fc=1.0110
+  fallback: solver=Base MATLAB Direct Lap-Time Spline Search, iters=84, exitflag=1, lap=27.5585s, time=0.633s, int_k2=0.3596, min_clr=1.0500 m, max_fc=1.0031
+--- MODULES 4 & 5: Racing Line Optimization & Comparison (FSD Technical Circuit) ---
+
+  Trajectory       | LapTime[s] | Length[m] | Int(k^2)ds |    v_mean |     v_max | MinClr[m]
+  --------------------------------------------------------------------------------------
+  Centerline       |    28.601 |    739.68 |     0.3959 |     27.52 |     36.00 |     2.999
+  MinCurvatureQP   |    27.544 |    755.01 |     0.3595 |     29.09 |     36.00 |     1.050
+  MinTimeNLP       |    26.875 |    717.71 |     0.3832 |     28.31 |     36.00 |     1.050
+
+  Lap-Time Gain vs Centerline -> Min-Curvature QP: 1.057 s (3.69%) | Min-Time NLP: 1.726 s (6.03%)
+
+[MODULE 6] Dynamic Tracking & Visualization
+  Tracking: lap_completed=1, actual_lap=30.920 s (planned=26.875 s), max_cte=0.5796 m, rms_cte=0.1865 m, max_herr=6.90 deg, rms_herr=1.73 deg, min_wall_margin=0.0524 m
+  Saved animation snapshot: C:\Users\aakas\OneDrive\Desktop\Path_Planning\Autonomous_Racing_Project\results\figures\eval1_2d_animation_snapshot.png
+  Visualization functions completed cleanly.

@@ -1,0 +1,43 @@
+# === MATLAB & Simulink Temporary / Build Files ===
+*.asv
+*.m~
+*~
+*.autosave
+*.slx.autosave
+*.mdl.autosave
+*.slxc
+slprj/
+codegen/
+*.mex*
+matlab_crash_dump*
+java.log.*
+hs_err_pid*
+
+# === Editor Backups & Temporary Logs ===
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# === OS-Generated Files (Windows & macOS) ===
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# === Personal IDE Settings ===
+.vscode/
+.idea/
+.vs/
+*.user
+*.suo
+
+# === Credentials & Sensitive Files ===
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*
